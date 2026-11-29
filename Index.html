@@ -1,0 +1,35 @@
+from pathlib import Path
+
+src = Path("/mnt/data/arun_kumar_portfolio_updated_certificates.html")
+html = src.read_text(encoding="utf-8")
+
+needle = """      <article class="card">
+        <h3>Hands-on CPR Training</h3>
+        <p><strong>CPR Training</strong></p>
+        <p>Certificate of Completion</p>
+        <div class="tagrow"><span class="tag">First Aid</span><span class="tag">CPR Training</span></div>
+      </article>
+"""
+addition = needle + """      <article class="card">
+        <h3>Generative AI Tools</h3>
+        <p><strong>Skill Nation</strong></p>
+        <p>Workshop</p>
+        <div class="tagrow"><span class="tag">Generative AI</span><span class="tag">AI Tools</span></div>
+      </article>
+      <article class="card">
+        <h3>Integrated Circuit and Biomedical Innovation</h3>
+        <p><strong>Educare Taiwan</strong></p>
+        <p>Webinar</p>
+        <div class="tagrow"><span class="tag">Integrated Circuits</span><span class="tag">Biomedical Innovation</span></div>
+      </article>
+"""
+if needle not in html:
+    raise ValueError("Could not find the existing certificate entries.")
+
+html = html.replace(needle, addition)
+out = Path("/mnt/data/arun_kumar_portfolio_updated_certificates_v2.html")
+out.write_text(html, encoding="utf-8")
+
+print("Added Skill Nation – Generative AI Tools (Workshop)")
+print("Added Educare Taiwan – Integrated Circuit and Biomedical Innovation (Webinar)")
+print("Saved:", out.name)
