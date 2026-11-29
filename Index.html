@@ -1,35 +1,163 @@
-from pathlib import Path
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arun Kumar | ECE Portfolio</title>
 
-src = Path("/mnt/data/arun_kumar_portfolio_updated_certificates.html")
-html = src.read_text(encoding="utf-8")
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b1220;
+    color: white;
+}
 
-needle = """      <article class="card">
-        <h3>Hands-on CPR Training</h3>
-        <p><strong>CPR Training</strong></p>
-        <p>Certificate of Completion</p>
-        <div class="tagrow"><span class="tag">First Aid</span><span class="tag">CPR Training</span></div>
-      </article>
-"""
-addition = needle + """      <article class="card">
-        <h3>Generative AI Tools</h3>
-        <p><strong>Skill Nation</strong></p>
-        <p>Workshop</p>
-        <div class="tagrow"><span class="tag">Generative AI</span><span class="tag">AI Tools</span></div>
-      </article>
-      <article class="card">
-        <h3>Integrated Circuit and Biomedical Innovation</h3>
-        <p><strong>Educare Taiwan</strong></p>
-        <p>Webinar</p>
-        <div class="tagrow"><span class="tag">Integrated Circuits</span><span class="tag">Biomedical Innovation</span></div>
-      </article>
-"""
-if needle not in html:
-    raise ValueError("Could not find the existing certificate entries.")
+header {
+    background: #15243a;
+    padding: 20px;
+    text-align: center;
+}
 
-html = html.replace(needle, addition)
-out = Path("/mnt/data/arun_kumar_portfolio_updated_certificates_v2.html")
-out.write_text(html, encoding="utf-8")
+nav {
+    background: #111c2e;
+    padding: 15px;
+    text-align: center;
+}
 
-print("Added Skill Nation – Generative AI Tools (Workshop)")
-print("Added Educare Taiwan – Integrated Circuit and Biomedical Innovation (Webinar)")
-print("Saved:", out.name)
+nav a {
+    color: #5eead4;
+    margin: 10px;
+    text-decoration: none;
+}
+
+section {
+    padding: 30px 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.card {
+    background: #15243a;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+}
+
+h2 {
+    color: #5eead4;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #15243a;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Hi, I'm M. Arun Kumar</h1>
+<h3>ECE Student | KPR Institute of Engineering and Technology</h3>
+<p>Welcome to my Personal Portfolio</p>
+</header>
+
+<nav>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#certificates">Certificates</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+<h2>About Me</h2>
+<div class="card">
+<p>I am an Electronics and Communication Engineering student
+interested in technology, innovation, programming and engineering projects.</p>
+</div>
+</section>
+
+<section id="skills">
+<h2>My Skills</h2>
+<div class="card">
+<p>C | C++ | Python | Java | MS Office | Canva</p>
+</div>
+</section>
+
+<section id="projects">
+<h2>My Projects</h2>
+<div class="card">
+<h3>Smart Plant Irrigation System</h3>
+<p>An Arduino-based project using soil moisture sensors.</p>
+</div>
+</section>
+
+<section id="certificates">
+<h2>Certificates & Workshops</h2>
+
+<div class="card">
+<h3>EC-Council</h3>
+<p>Anatomy of an AI Agent Hijack: Breaking Multi-Agent Workflows</p>
+</div>
+
+<div class="card">
+<h3>be10x</h3>
+<p>AI Tools & Claude Workshop</p>
+</div>
+
+<div class="card">
+<h3>Outskill</h3>
+<p>AI Orchestrator Workshop</p>
+</div>
+
+<div class="card">
+<h3>Cisco</h3>
+<p>Introduction to Cybersecurity</p>
+<p>Introduction to Internet of Things (IoT)</p>
+</div>
+
+<div class="card">
+<h3>Google</h3>
+<p>Google Gemini Learning Certificate</p>
+</div>
+
+<div class="card">
+<h3>Hands-on CPR Training</h3>
+<p>CPR Training Certificate</p>
+</div>
+
+<div class="card">
+<h3>Skill Nation</h3>
+<p>Generative AI Tools Workshop</p>
+</div>
+
+<div class="card">
+<h3>Educare Taiwan</h3>
+<p>Webinar – Integrated Circuit and Biomedical Innovation</p>
+</div>
+
+</section>
+
+<section id="contact">
+<h2>Contact Me</h2>
+<div class="card">
+<p>Email: arunkumar106075@gmail.com</p>
+<p>Phone: +91 93441 72900</p>
+<p>
+LinkedIn:
+<a href="https://www.linkedin.com/in/arun-kumar-m-300b43431/">
+My LinkedIn Profile
+</a>
+</p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 M. Arun Kumar | ECE Portfolio</p>
+</footer>
+
+</body>
+</html>
