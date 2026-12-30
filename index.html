@@ -164,5 +164,70 @@
 </main>
 <footer><div class="wrap">© <span id="year"></span> M. Arun Kumar · Built with curiosity and code.</div></footer>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <!-- Paste all of this just above </body> -->
+<style>
+  body{background:#0a2a66}
+  nav{background:rgba(10,42,102,.92)}
+  #stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+  .avatar{overflow:hidden;width:150px;height:150px}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+</style>
+<canvas id="stars" aria-hidden="true"></canvas>
+<script>
+// Photo: keep photo.jpg in the same folder as your HTML file
+const photo = new Image();
+photo.alt = 'M. Arun Kumar';
+photo.onload = () => document.querySelector('.avatar').replaceChildren(photo);
+photo.src = 'photo.jpg';   // "AK" stays if the photo is not found
+
+// Falling stars
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let stars = [];
+
+function setup() {
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+  const count = Math.min(140, Math.floor(innerWidth / 8));  // number of stars
+  stars = Array.from({ length: count }, () => ({
+    x: Math.random() * innerWidth,
+    y: Math.random() * innerHeight,
+    size: Math.random() * 3 + 1,
+    speed: Math.random() * 1.2 + 0.4,   // falling speed
+    phase: Math.random() * 6.28
+  }));
+}
+
+function drawStar(x, y, r) {
+  ctx.beginPath();
+  ctx.moveTo(x, y - r * 2);
+  ctx.quadraticCurveTo(x, y, x + r * 2, y);
+  ctx.quadraticCurveTo(x, y, x, y + r * 2);
+  ctx.quadraticCurveTo(x, y, x - r * 2, y);
+  ctx.quadraticCurveTo(x, y, x, y - r * 2);
+  ctx.fill();
+}
+
+function animate(time) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (const s of stars) {
+    ctx.globalAlpha = 0.55 + 0.45 * Math.sin(time / 500 + s.phase);  // twinkle
+    ctx.fillStyle = s.size > 3 ? '#5eead4' : '#dbeafe';
+    drawStar(s.x, s.y, s.size);
+    s.y += s.speed;
+    if (s.y > canvas.height + 10) {
+      s.y = -10;
+      s.x = Math.random() * canvas.width;
+    }
+  }
+  if (!still) requestAnimationFrame(animate);
+}
+
+addEventListener('resize', () => { setup(); if (still) animate(0); });
+setup();
+animate(0);
+</script>
+  
 </body>
 </html>
