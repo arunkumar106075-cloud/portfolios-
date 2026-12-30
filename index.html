@@ -168,4 +168,60 @@ footer{padding:26px 0;color:var(--muted);font-size:.88rem;text-align:center;bord
   <div class="section-head"><div class="eyebrow">Participation</div><h2>Events & recognition</h2></div>
   <div class="grid">
     <article class="card"><h3>Technical events & programmes</h3><div class="timeline">
-      <div class="timeline-item"><div class="meta">2026</div><h3>Project Expo · KPRIET</h3><p>Participant; explored student engineering prototypes.</p><
+      <div class="timeline-item"><div class="meta">2026</div><h3>Project Expo · KPRIET</h3><p>Participant; explored student engineering prototypes.</p></div>
+      <div class="timeline-item"><div class="meta">2026</div><h3>Engineering Orientation Programme</h3><p>Attended.</p></div>
+      <div class="timeline-item"><div class="meta">—</div><h3>Innovation & Entrepreneurship Orientation</h3><p>Attended.</p></div>
+    </div></article>
+    <article class="card"><h3>Achievements</h3><div class="achievement" style="margin-top:14px"><span>🏆</span><div><strong>First Prize</strong><br><span style="color:var(--muted)">School Science Exhibition · 2025</span></div></div><div class="achievement" style="margin-top:12px"><span>⭐</span><div><strong>School Outstanding Award</strong><br><span style="color:var(--muted)">2024</span></div></div></article>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Let's connect</div><h2>Have an idea or opportunity?</h2><p class="section-desc">I’m happy to connect, learn and collaborate with fellow students and people in the engineering community.</p></div>
+  <div class="card contact"><div><h3>Contact details</h3><p>Email: <a href="mailto:arunkumar106075@gmail.com">arunkumar106075@gmail.com</a></p><p>Phone: <a href="tel:+919344172900">+91 93441 72900</a></p></div><div><h3>Professional profile</h3><p><a href="https://www.linkedin.com/in/arun-kumar-m-300b43431/" target="_blank" rel="noopener">Connect with me on LinkedIn ↗</a></p></div></div>
+</div></section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> M. Arun Kumar · Build / Learn / Repeat.</div></footer>
+<script>
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Intro animation: the orbital graphic is CSS-animated; dismiss automatically after a short reveal.
+const intro=document.getElementById('intro');
+const closeIntro=()=>intro.classList.add('hide');
+document.getElementById('skipIntro').addEventListener('click',closeIntro);
+window.setTimeout(closeIntro, reduceMotion?500:4800);
+
+// Type, pause, erase, and loop through the rotating role descriptions.
+const words=['ECE Student','Embedded Systems Learner','IoT Enthusiast','Web Developer','Problem Solver'];
+const typed=document.getElementById('typedText');
+if(reduceMotion){typed.textContent=words[0];}
+else{
+ let wordIndex=0,charIndex=0,deleting=false;
+ function typeLoop(){
+   const current=words[wordIndex];
+   typed.textContent=current.slice(0,charIndex);
+   let delay=deleting?48:88;
+   if(!deleting&&charIndex===current.length){deleting=true;delay=1350;}
+   else if(deleting&&charIndex===0){deleting=false;wordIndex=(wordIndex+1)%words.length;delay=350;}
+   charIndex+=deleting?-1:1;
+   window.setTimeout(typeLoop,delay);
+ }
+ typeLoop();
+}
+
+// Mobile navigation.
+const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}));
+
+// Reveal sections as they enter the viewport.
+const revealItems=document.querySelectorAll('.reveal');
+if('IntersectionObserver'in window&&!reduceMotion){
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
+ revealItems.forEach(el=>observer.observe(el));
+}else revealItems.forEach(el=>el.classList.add('visible'));
+
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
+
